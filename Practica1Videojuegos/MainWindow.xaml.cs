@@ -250,10 +250,10 @@ namespace Practica1Videojuegos
         }
 
         // TC 03: interacción no reconocida → se avisa, no se ejecuta nada y la aplicación sigue funcionando
+        // (no se muestra lo que «creyó oír» el reconocedor: con poca confianza ese texto no es fiable y confunde)
         private void InteraccionNoReconocida(string texto)
         {
-            string detalle = string.IsNullOrWhiteSpace(texto) ? "" : $" («{texto}»)";
-            MostrarEstadoVoz($"✖ Interacción no reconocida{detalle}", "#FF6B81");
+            MostrarEstadoVoz("✖ Interacción no reconocida", "#FF6B81");
             Responder("Interacción no reconocida. Di ayuda para oír las órdenes.");
         }
 
