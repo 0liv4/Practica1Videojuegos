@@ -9,16 +9,10 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <!-- Carátulas: se copian junto al ejecutable; la tabla Juegos guarda el nombre del archivo -->
   <ItemGroup>
-    <None Remove="img\beyondtwosouls.jpg" />
-    <None Remove="img\cyberpunk-box.jpg" />
-    <None Remove="img\eldenring.jpeg" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="img\beyondtwosouls.jpg" />
-    <Resource Include="img\cyberpunk-box.jpg" />
-    <Resource Include="img\eldenring.jpeg" />
+    <None Remove="img\**" />
+    <Content Include="img\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,6 +26,11 @@
 
   <ItemGroup>
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="System.Speech" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Catalogo.Componentes\Catalogo.Componentes.csproj" />
   </ItemGroup>
 
 </Project>

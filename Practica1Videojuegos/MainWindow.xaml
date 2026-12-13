@@ -4,9 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Practica1Videojuegos"
+        xmlns:comp="clr-namespace:Catalogo.Componentes;assembly=Catalogo.Componentes"
         mc:Ignorable="d"
-        Title="Home Videojuegos" Height="450" Width="800"
-        WindowStartupLocation="CenterScreen">
+        Title="Home Videojuegos" Height="720" Width="1180" MinHeight="500" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded" Closed="Window_Closed">
 
     <!-- FONDO GENERAL CON PROFUNDIDAD -->
     <Window.Background>
@@ -93,8 +95,17 @@
                 <Button Content="SOPORTE" Style="{StaticResource MenuInactivo}"/>
             </StackPanel>
 
-            <!-- Botón Cerrar Sesión a la derecha -->
+            <!-- Carrito (contador y total) y Cerrar Sesión a la derecha -->
             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+                <Button x:Name="btnCarrito" Style="{StaticResource MenuActivo}" Click="BtnCarrito_Click"
+                        ToolTip="Abrir el carrito">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🛒 Carrito (" />
+                        <TextBlock x:Name="txtContadorCarrito" Text="0"/>
+                        <TextBlock Text=")  ·  "/>
+                        <TextBlock x:Name="txtTotalCarrito" Text="0,00 €"/>
+                    </StackPanel>
+                </Button>
                 <Button x:Name="btnCerrarSesion" Content="Cerrar Sesión" Style="{StaticResource MenuInactivo}" Click="BtnCerrarSesion_Click"/>
             </StackPanel>
 
@@ -134,70 +145,41 @@
             <Grid Margin="20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Label Grid.Row="0" Content="Juegos Destacados" Foreground="White" FontWeight="Bold" FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,0,0,10"/>
+                <DockPanel Grid.Row="0" Margin="10,0,10,10">
+                    <Button x:Name="btnActualizar" DockPanel.Dock="Right" Content="⟳ Actualizar"
+                            Style="{StaticResource MenuInactivo}" Click="BtnActualizar_Click"
+                            ToolTip="Volver a cargar los juegos de la base de datos"/>
+                    <Label Content="Juegos Destacados" Foreground="White" FontWeight="Bold" FontSize="20" VerticalAlignment="Center"/>
+                </DockPanel>
 
-                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- Barra de la interfaz natural (voz) -->
+                <Border x:Name="barraVoz" Grid.Row="1" Margin="10,0,10,10" Padding="12,8" CornerRadius="8"
+                        Background="#15FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1">
+                    <DockPanel>
+                        <Button x:Name="btnVoz" DockPanel.Dock="Right" Content="🎤 Activar voz"
+                                Style="{StaticResource MenuInactivo}" Click="BtnVoz_Click"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="txtEstadoVoz" Foreground="White" FontWeight="SemiBold"
+                                       Text="Voz desactivada"/>
+                            <TextBlock x:Name="txtRespuestaVoz" Foreground="#DDDDDD" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="txtAyudaVoz" Foreground="#888888" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"
+                                       Text="Órdenes: «siguiente» · «anterior» · «buscar» + título · «añadir al carrito» · «ver carrito» · «cerrar carrito» · «vaciar carrito» · «actualizar» · «ayuda»"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
 
-                    <!-- JUEGO 1 -->
-                    <StackPanel Margin="20,0" VerticalAlignment="Top">
-                        <Border BorderThickness="2" CornerRadius="8" Width="130" Height="180">
-                            <Border.BorderBrush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#9E1A30" Offset="0"/>
-                                    <GradientStop Color="#5B0C1A" Offset="1"/>
-                                </LinearGradientBrush>
-                            </Border.BorderBrush>
-                            <Border.Background>
-                                <ImageBrush ImageSource="/img/beyondtwosouls.jpg" Stretch="UniformToFill"/>
-                            </Border.Background>
-                            <Border.Effect>
-                                <DropShadowEffect Color="Black" Direction="270" ShadowDepth="5" BlurRadius="15" Opacity="0.8"/>
-                            </Border.Effect>
-                        </Border>
-                        <TextBlock Text="Beyond: Two Souls" Foreground="#CCCCCC" TextAlignment="Center" TextWrapping="Wrap" Width="130" Margin="0,15,0,0" FontWeight="Bold" FontSize="13"/>
-                    </StackPanel>
-
-                    <!-- JUEGO 2 -->
-                    <StackPanel Margin="20,0" VerticalAlignment="Top">
-                        <Border BorderThickness="2" CornerRadius="8" Width="130" Height="180">
-                            <Border.BorderBrush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#9E1A30" Offset="0"/>
-                                    <GradientStop Color="#5B0C1A" Offset="1"/>
-                                </LinearGradientBrush>
-                            </Border.BorderBrush>
-                            <Border.Background>
-                                <ImageBrush ImageSource="/img/cyberpunk-box.jpg" Stretch="UniformToFill"/>
-                            </Border.Background>
-                            <Border.Effect>
-                                <DropShadowEffect Color="Black" Direction="270" ShadowDepth="5" BlurRadius="15" Opacity="0.8"/>
-                            </Border.Effect>
-                        </Border>
-                        <TextBlock Text="Cyberpunk 2077" Foreground="#CCCCCC" TextAlignment="Center" TextWrapping="Wrap" Width="130" Margin="0,15,0,0" FontWeight="Bold" FontSize="13"/>
-                    </StackPanel>
-
-                    <!-- JUEGO 3 -->
-                    <StackPanel Margin="20,0" VerticalAlignment="Top">
-                        <Border BorderThickness="2" CornerRadius="8" Width="130" Height="180">
-                            <Border.BorderBrush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#9E1A30" Offset="0"/>
-                                    <GradientStop Color="#5B0C1A" Offset="1"/>
-                                </LinearGradientBrush>
-                            </Border.BorderBrush>
-                            <Border.Background>
-                                <ImageBrush ImageSource="/img/eldenring.jpeg" Stretch="UniformToFill"/>
-                            </Border.Background>
-                            <Border.Effect>
-                                <DropShadowEffect Color="Black" Direction="270" ShadowDepth="5" BlurRadius="15" Opacity="0.8"/>
-                            </Border.Effect>
-                        </Border>
-                        <TextBlock Text="Elden Ring" Foreground="#CCCCCC" TextAlignment="Center" TextWrapping="Wrap" Width="130" Margin="0,15,0,0" FontWeight="Bold" FontSize="13"/>
-                    </StackPanel>
-                </StackPanel>
+                <!-- Equivalente WPF del FlowLayoutPanel: un WrapPanel con una TarjetaJuego por juego -->
+                <ScrollViewer x:Name="scrollJuegos" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <Grid>
+                        <WrapPanel x:Name="panelJuegos" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtMensajeCatalogo" Foreground="#AAAAAA" FontSize="14" TextWrapping="Wrap"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" Visibility="Collapsed"/>
+                    </Grid>
+                </ScrollViewer>
             </Grid>
         </Border>
     </Grid>
